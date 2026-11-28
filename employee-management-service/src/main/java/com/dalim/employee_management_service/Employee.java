@@ -1,18 +1,30 @@
 package com.dalim.employee_management_service;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
+
+
+@Entity
+@Table(name = "employee")
+@AllArgsConstructor
+@NoArgsConstructor
 public class Employee {
 
+    @Id
     private int id;
-    private String name;
-    private String department;
-    private double salary;
 
-    public Employee(int id, String name, String department, double salary) {
-        this.id = id;
-        this.name = name;
-        this.department = department;
-        this.salary = salary;
-    }
+    @Column(name = "name")
+    private String name;
+
+    @Column(name = "dep")
+    private String department;
+
+    @Column(name = "salary")
+    private double salary;
 
     public int getId() {
         return id;
