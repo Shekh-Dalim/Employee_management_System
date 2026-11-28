@@ -12,7 +12,6 @@ public class EmployeeController {
 
     @PostMapping("/employee")
     public void addEmployee(@RequestBody Employee employee) {
-
         employeeList.add(employee);
     }
 
@@ -42,10 +41,28 @@ public class EmployeeController {
     }
 
     @DeleteMapping("/employee/{id}")
-    public void deleteEmployee(@PathVariable int id){
-        employeeList.removeIf( emp -> emp.getId() == id);
+    public void deleteEmployee(@PathVariable int id) {
+        employeeList.removeIf(emp -> emp.getId() == id);
     }
 
+    @GetMapping("employee/department/{department}")
+    public List<Employee> getEmployeeByDepartment(@PathVariable String department) {
+        return employeeList.stream()
+                .filter(emp -> emp.getDepartment().equals(department))
+                .toList();
+    }
 
+    @PutMapping("/employee/salary/{id}")
+    public void incrementSalaryByPercentage(@PathVariable int id,
+                                            @RequestParam int percentage) {
+
+        for (Employee emp : employeeList) {
+            if (emp.getId() == id) {
+                double currentSalary = emp.getSalary();
+                double increment = currentSalary * percentage / 100;
+                emp.setSalary(currentSalary + increment);
+            }
+        }
+    }
 
 }
