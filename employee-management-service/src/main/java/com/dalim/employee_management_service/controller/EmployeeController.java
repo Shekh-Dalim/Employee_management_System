@@ -1,5 +1,7 @@
-package com.dalim.employee_management_service;
+package com.dalim.employee_management_service.controller;
 
+import com.dalim.employee_management_service.entity.Employee;
+import com.dalim.employee_management_service.service.EployeeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 

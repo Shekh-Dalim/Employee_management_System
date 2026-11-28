@@ -1,4 +1,4 @@
-package com.dalim.employee_management_service;
+package com.dalim.employee_management_service.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

@@ -1,5 +1,7 @@
-package com.dalim.employee_management_service;
+package com.dalim.employee_management_service.service;
 
+import com.dalim.employee_management_service.entity.Employee;
+import com.dalim.employee_management_service.repository.EmployeeRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -10,7 +12,7 @@ import java.util.Optional;
 public class EployeeService {
 
     @Autowired
-    private EmployeeRepository employeeRepository;
+    private com.dalim.employee_management_service.repository.EmployeeRepository employeeRepository;
 
     public void addEmployee(Employee employee) {
         employeeRepository.save(employee);

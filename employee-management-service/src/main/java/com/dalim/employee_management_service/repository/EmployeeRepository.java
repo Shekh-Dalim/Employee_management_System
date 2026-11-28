@@ -1,5 +1,6 @@
-package com.dalim.employee_management_service;
+package com.dalim.employee_management_service.repository;
 
+import com.dalim.employee_management_service.entity.Employee;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
