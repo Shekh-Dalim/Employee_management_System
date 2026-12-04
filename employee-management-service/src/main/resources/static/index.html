@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employee Management</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="#overview">
+        <span class="logo" aria-hidden="true">EM</span>
+        Employee Management
+      </a>
+
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#add-employee">Add Employee</a>
+        <a href="#employee-list">Employee List</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="overview">
+    <h1>Employee Management</h1>
+
+    <section id="add-employee" aria-labelledby="form-title">
+      <h2 id="form-title">Add employee</h2>
+
+      <form id="employee-form">
+        <label>
+          Employee ID
+          <input name="id" type="number" min="1"
+                 max="2147483647" required>
+        </label>
+
+        <label>
+          Name
+          <input name="name" required>
+        </label>
+
+        <label>
+          Department
+          <input name="department" required>
+        </label>
+
+        <label>
+          Salary
+          <input name="salary" type="number" min="0"
+                 step="any" required>
+        </label>
+
+        <button id="save" type="submit">Add employee</button>
+        <button id="cancel" type="button" class="secondary" hidden>
+          Cancel edit
+        </button>
+      </form>
+    </section>
+
+    <section id="employee-list" aria-labelledby="list-title">
+      <h2 id="list-title">Employees</h2>
+
+      <form id="search-form">
+        <label>
+          Search by ID
+          <input name="id" type="number" min="1" max="2147483647">
+        </label>
+
+        <label>
+          Filter by department
+          <input name="department">
+        </label>
+
+        <button type="submit">Search</button>
+        <button id="clear" type="button" class="secondary">Show all</button>
+      </form>
+
+      <p id="status" role="status"></p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Name</th>
+              <th scope="col">Department</th>
+              <th scope="col">Salary</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="employees"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
